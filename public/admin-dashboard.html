@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | Local Job & Skill Matching Portal</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="/css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <div id="navbarHost"></div>
+
+  <main class="py-4">
+    <div class="container">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+          <h1 class="fw-bold mb-1"><i class="bi bi-shield-lock-fill text-primary me-2"></i>Admin Dashboard</h1>
+          <p class="text-muted mb-0">Monitor job postings, remove fake advertisements, manage user accounts, and view platform statistics.</p>
+        </div>
+        <button class="btn btn-outline-primary btn-sm fw-semibold" id="refreshAdminBtn"><i class="bi bi-arrow-clockwise me-1"></i>Refresh Data</button>
+      </div>
+
+      <!-- Platform Statistics Cards -->
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-lg-3">
+          <div class="stat-card">
+            <div class="text-muted small">Registered Workers</div>
+            <div class="fs-3 fw-bold text-primary" id="admWorkers">0</div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="stat-card">
+            <div class="text-muted small">Registered Employers</div>
+            <div class="fs-3 fw-bold text-success" id="admEmployers">0</div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="stat-card">
+            <div class="text-muted small">Active Jobs</div>
+            <div class="fs-3 fw-bold text-dark" id="admActiveJobs">0</div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="stat-card">
+            <div class="text-muted small">Fake Jobs Removed</div>
+            <div class="fs-3 fw-bold text-danger" id="admFakeRemoved">0</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Skill Demand + Applications Summary -->
+      <div class="row g-4 mb-4">
+        <div class="col-lg-7">
+          <div class="portal-card p-4 h-100">
+            <h5 class="fw-bold mb-3">Job Demand by Skill</h5>
+            <div id="admSkillBars" class="d-grid gap-2"></div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="portal-card p-4 h-100">
+            <h5 class="fw-bold mb-3">Application & Account Summary</h5>
+            <ul class="list-group list-group-flush">
+              <li class="list-group-item d-flex justify-content-between"><span>Total Applications</span><strong id="admTotalApps">0</strong></li>
+              <li class="list-group-item d-flex justify-content-between"><span>Accepted Applications</span><strong class="text-success" id="admAcceptedApps">0</strong></li>
+              <li class="list-group-item d-flex justify-content-between"><span>Pending Applications</span><strong class="text-warning" id="admPendingApps">0</strong></li>
+              <li class="list-group-item d-flex justify-content-between"><span>Suspended Accounts</span><strong class="text-danger" id="admSuspended">0</strong></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabs for Users, Jobs, and Inquiries -->
+      <ul class="nav nav-pills mb-3" role="tablist">
+        <li class="nav-item"><button class="nav-link active fw-semibold" data-bs-toggle="pill" data-bs-target="#tabJobs" type="button">Monitor Job Postings</button></li>
+        <li class="nav-item"><button class="nav-link fw-semibold" data-bs-toggle="pill" data-bs-target="#tabUsers" type="button">Manage Workers & Employers</button></li>
+        <li class="nav-item"><button class="nav-link fw-semibold" data-bs-toggle="pill" data-bs-target="#tabInquiries" type="button">Contact Inquiries</button></li>
+      </ul>
+
+      <div class="tab-content">
+        <!-- Jobs Monitoring -->
+        <div class="tab-pane fade show active" id="tabJobs">
+          <div class="portal-card p-3 table-responsive">
+            <table class="table align-middle mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th>Job Title</th>
+                  <th>Employer</th>
+                  <th>Location</th>
+                  <th>Daily Wage</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="admJobsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- User Accounts Management -->
+        <div class="tab-pane fade" id="tabUsers">
+          <div class="portal-card p-3">
+            <div class="mb-3 d-flex gap-2">
+              <select class="form-select form-select-sm w-auto" id="admRoleFilter">
+                <option value="all">All Roles</option>
+                <option value="worker">Workers Only</option>
+                <option value="employer">Employers Only</option>
+              </select>
+            </div>
+            <div class="table-responsive">
+              <table class="table align-middle mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th>Name</th>
+                    <th>Role</th>
+                    <th>Phone</th>
+                    <th>Location</th>
+                    <th>Status</th>
+                    <th>Manage</th>
+                  </tr>
+                </thead>
+                <tbody id="admUsersTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Inquiries -->
+        <div class="tab-pane fade" id="tabInquiries">
+          <div class="portal-card p-3 table-responsive">
+            <table class="table align-middle mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th>Name & Phone</th>
+                  <th>Subject</th>
+                  <th>Message</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="admInquiriesTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="footerHost"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/i18n.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/admin-dashboard.js"></script>
+</body>
+</html>

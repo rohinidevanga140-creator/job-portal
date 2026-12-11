@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home | Local Job & Skill Matching Portal for Daily-Wage Workers</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="/css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <div id="navbarHost"></div>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-7">
+            <span class="hero-badge mb-3">
+              <i class="bi bi-shield-check"></i>
+              <span data-i18n="heroBadge">Zero Middlemen • Direct Local Hiring</span>
+            </span>
+            <h1 class="display-5 fw-bold mb-3" data-i18n="heroTitle">
+              Find Daily-Wage Work Near You — Directly & Safely
+            </h1>
+            <p class="lead opacity-90 mb-4" data-i18n="heroSubtitle">
+              Connecting construction helpers, painters, plumbers, electricians, cleaners, gardeners, drivers, and cooks directly with verified local employers.
+            </p>
+            <div class="d-flex flex-wrap gap-3 mb-4">
+              <a href="/worker-register.html" class="btn btn-light text-primary btn-lg-touch shadow-sm">
+                <i class="bi bi-person-plus-fill me-2"></i><span data-i18n="ctaWorker">Register as Worker</span>
+              </a>
+              <a href="/post-job.html" class="btn btn-success btn-lg-touch shadow-sm border border-white">
+                <i class="bi bi-plus-circle-fill me-2"></i><span data-i18n="ctaEmployer">Post a Job (Employer)</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="col-lg-5 text-center">
+            <!-- Custom SVG Illustration of Daily-Wage Workers -->
+            <div class="bg-white bg-opacity-10 rounded-4 p-4 border border-white border-opacity-25">
+              <svg viewBox="0 0 420 270" class="w-100" style="max-height: 250px;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Workers and Employers Illustration">
+                <rect x="10" y="20" width="400" height="230" rx="22" fill="#ffffff" fill-opacity="0.96"/>
+                <circle cx="95" cy="110" r="36" fill="#dbeafe"/>
+                <path d="M58 100 C65 72, 125 72, 132 100 Z" fill="#f59e0b"/>
+                <circle cx="95" cy="114" r="22" fill="#fed7aa"/>
+                <rect x="65" y="142" width="60" height="70" rx="14" fill="#0d6efd"/>
+                <circle cx="210" cy="105" r="38" fill="#dcfce7"/>
+                <circle cx="210" cy="106" r="23" fill="#fdba74"/>
+                <rect x="176" y="138" width="68" height="74" rx="16" fill="#16a34a"/>
+                <path d="M135 168 L175 168" stroke="#0d6efd" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="325" cy="110" r="36" fill="#e0f2fe"/>
+                <circle cx="325" cy="112" r="22" fill="#fed7aa"/>
+                <rect x="295" y="142" width="60" height="70" rx="14" fill="#0284c7"/>
+                <rect x="35" y="218" width="350" height="16" rx="8" fill="#e2e8f0"/>
+                <text x="210" y="48" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">Direct Worker ↔ Employer Match</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Job Search Bar -->
+        <div class="hero-search-card p-3 p-md-4 mt-4">
+          <form id="homeSearchForm" class="row g-2 align-items-center">
+            <div class="col-md-5">
+              <div class="input-group input-group-lg">
+                <span class="input-group-text bg-white text-primary"><i class="bi bi-geo-alt-fill"></i></span>
+                <input type="text" class="form-control" id="homeLocationInput" data-i18n="searchLocationPlaceholder" placeholder="Enter area or city (e.g., Jayanagar, Mysuru)">
+              </div>
+            </div>
+            <div class="col-md-4">
+              <select class="form-select form-select-lg" id="homeSkillSelect">
+                <option value="all" data-i18n="searchSkillAll">All Skills</option>
+              </select>
+            </div>
+            <div class="col-md-3 d-grid">
+              <button type="submit" class="btn btn-success btn-lg fw-semibold">
+                <i class="bi bi-search me-2"></i><span data-i18n="searchBtn">Search Nearby Jobs</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Browse by Skill -->
+    <section class="py-5">
+      <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h2 class="fw-bold mb-0" data-i18n="browseSkillsTitle">Browse Jobs by Skill</h2>
+          <a href="/jobs.html" class="btn btn-outline-primary btn-sm fw-semibold" data-i18n="viewAllJobs">View All Jobs</a>
+        </div>
+        <div class="row g-3" id="homeSkillsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Latest Available Jobs -->
+    <section class="py-4 bg-white border-top border-bottom">
+      <div class="container py-3">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <div>
+            <h2 class="fw-bold mb-1" data-i18n="featuredJobsTitle">Latest Available Jobs</h2>
+            <p class="text-muted mb-0">Verified local opportunities with transparent daily wages.</p>
+          </div>
+          <a href="/jobs.html" class="btn btn-primary fw-semibold">
+            <span data-i18n="viewAllJobs">View All Jobs</span> <i class="bi bi-arrow-right ms-1"></i>
+          </a>
+        </div>
+        <div class="row g-4" id="homeFeaturedJobs">
+          <div class="col-12 text-center py-4 text-muted">Loading available jobs...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="py-5">
+      <div class="container">
+        <h2 class="fw-bold text-center mb-4" data-i18n="howItWorksTitle">How It Works (No Agents Needed)</h2>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="portal-card p-4 h-100 text-center">
+              <div class="skill-icon-circle mx-auto mb-3"><i class="bi bi-person-vcard-fill"></i></div>
+              <h5 class="fw-bold">1. Create Simple Profile</h5>
+              <p class="text-muted mb-0">Register in 1 minute using your mobile number, location, skills, and expected daily wage.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="portal-card p-4 h-100 text-center">
+              <div class="skill-icon-circle mx-auto mb-3 bg-success-subtle text-success"><i class="bi bi-geo-alt-fill"></i></div>
+              <h5 class="fw-bold">2. Find Nearby Work</h5>
+              <p class="text-muted mb-0">Filter jobs by skill, area, and daily salary. View exact locations on Google Maps and apply in one click.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="portal-card p-4 h-100 text-center">
+              <div class="skill-icon-circle mx-auto mb-3"><i class="bi bi-whatsapp text-success"></i></div>
+              <h5 class="fw-bold">3. Direct Employer Contact</h5>
+              <p class="text-muted mb-0">Get instant job alerts, chat directly, or connect on WhatsApp/Call with zero commission fees.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footerHost"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/i18n.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/home.js"></script>
+</body>
+</html>
