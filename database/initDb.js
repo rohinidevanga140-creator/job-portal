@@ -46,7 +46,13 @@ async function initDatabase() {
       ['Manjunath K', '9900111111', 'manju.worker@gmail.com', hash('Demo@123'), 'worker', 'Jayanagar, Bengaluru', 'kn'],
       ['Ravi Kumar', '9900222222', 'ravi.painter@gmail.com', hash('Demo@123'), 'worker', 'BTM Layout, Bengaluru', 'en'],
       ['Shanthamma M', '9900333333', null, hash('Demo@123'), 'worker', 'Indiranagar, Bengaluru', 'kn'],
-      ['Prakash Naik', '9900444444', 'prakash.elec@gmail.com', hash('Demo@123'), 'worker', 'Vijayanagar, Mysuru', 'en']
+      ['Prakash Naik', '9900444444', 'prakash.elec@gmail.com', hash('Demo@123'), 'worker', 'Vijayanagar, Mysuru', 'en'],
+      ['Basavaraj Patil', '9900555555', null, hash('Demo@123'), 'worker', 'Koramangala, Bengaluru', 'kn'],
+      ['Mahesh Poojary', '9900666666', null, hash('Demo@123'), 'worker', 'Hampankatta, Mangaluru', 'kn'],
+      ['Kavitha R', '9900777777', null, hash('Demo@123'), 'worker', 'JP Nagar, Bengaluru', 'kn'],
+      ['Santhosh Kumar', '9900888888', null, hash('Demo@123'), 'worker', 'Whitefield, Bengaluru', 'en'],
+      ['Ningappa H', '9900999999', null, hash('Demo@123'), 'worker', 'Vidyanagar, Hubballi', 'kn'],
+      ['Imran Pasha', '9901000000', null, hash('Demo@123'), 'worker', 'Hebbal, Mysuru', 'en']
     ];
 
     for (const u of usersToInsert) {
@@ -75,12 +81,24 @@ async function initDatabase() {
       (?, 32, ?, 800, 7, 'available', 'Experienced mason, concrete work, and house construction helper.', 12.9308, 77.5838, 4.80, 2),
       (?, 28, ?, 750, 5, 'available', 'Interior and exterior wall painting, putty, and waterproofing.', 12.9166, 77.6101, 4.50, 1),
       (?, 36, ?, 550, 6, 'available', 'House cleaning, deep cleaning, and home-style South Indian cooking.', 12.9719, 77.6412, 5.00, 1),
-      (?, 30, ?, 850, 6, 'available', 'Certified electrician & residential plumbing repairs.', 12.3300, 76.6200, 4.60, 1)`,
+      (?, 30, ?, 850, 6, 'available', 'Certified electrician & residential plumbing repairs.', 12.3300, 76.6200, 4.60, 1),
+      (?, 34, ?, 900, 8, 'available', 'Valid LMV & commercial goods van driver familiar with Bengaluru routes.', 12.9352, 77.6245, 4.80, 1),
+      (?, 38, ?, 650, 9, 'available', 'Lawn maintenance, tree trimming, nursery care, and compound cleaning.', 12.8698, 74.8430, 4.70, 1),
+      (?, 33, ?, 600, 5, 'available', 'Experienced home & PG cook for North and South Indian vegetarian meals.', 12.9063, 77.5857, 4.90, 0),
+      (?, 27, ?, 850, 4, 'available', 'Bathroom pipe fitting, motor installation, and tile/masonry repairs.', 12.9698, 77.7500, 4.50, 0),
+      (?, 40, ?, 700, 11, 'available', 'Site helper, stone work, compound wall construction, and farm upkeep.', 15.3647, 75.1240, 4.60, 0),
+      (?, 29, ?, 900, 5, 'available', 'House wiring, inverter/UPS setup, and local delivery driving.', 12.3536, 76.6122, 4.70, 0)`,
       [
         idByPhone['9900111111'], JSON.stringify(['construction', 'painting']),
         idByPhone['9900222222'], JSON.stringify(['painting', 'cleaning']),
         idByPhone['9900333333'], JSON.stringify(['cleaning', 'cooking']),
-        idByPhone['9900444444'], JSON.stringify(['electrical', 'plumbing'])
+        idByPhone['9900444444'], JSON.stringify(['electrical', 'plumbing']),
+        idByPhone['9900555555'], JSON.stringify(['driving']),
+        idByPhone['9900666666'], JSON.stringify(['gardening', 'cleaning']),
+        idByPhone['9900777777'], JSON.stringify(['cooking', 'cleaning']),
+        idByPhone['9900888888'], JSON.stringify(['plumbing', 'construction']),
+        idByPhone['9900999999'], JSON.stringify(['construction', 'gardening']),
+        idByPhone['9901000000'], JSON.stringify(['electrical', 'driving'])
       ]
     );
 

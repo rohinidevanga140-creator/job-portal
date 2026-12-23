@@ -12,10 +12,10 @@ function createSeedData() {
 
   return {
     counters: {
-      users: 8,
+      users: 14,
       jobs: 7,
       applications: 4,
-      reviews: 3,
+      reviews: 6,
       notifications: 3,
       messages: 2,
       contact_inquiries: 1
@@ -28,13 +28,25 @@ function createSeedData() {
       { id: 5, name: 'Manjunath K', phone: '9900111111', email: 'manju.worker@gmail.com', password_hash: hash('Demo@123'), role: 'worker', location: 'Jayanagar, Bengaluru', is_active: 1, preferred_language: 'kn', created_at: now },
       { id: 6, name: 'Ravi Kumar', phone: '9900222222', email: 'ravi.painter@gmail.com', password_hash: hash('Demo@123'), role: 'worker', location: 'BTM Layout, Bengaluru', is_active: 1, preferred_language: 'en', created_at: now },
       { id: 7, name: 'Shanthamma M', phone: '9900333333', email: null, password_hash: hash('Demo@123'), role: 'worker', location: 'Indiranagar, Bengaluru', is_active: 1, preferred_language: 'kn', created_at: now },
-      { id: 8, name: 'Prakash Naik', phone: '9900444444', email: 'prakash.elec@gmail.com', password_hash: hash('Demo@123'), role: 'worker', location: 'Vijayanagar, Mysuru', is_active: 1, preferred_language: 'en', created_at: now }
+      { id: 8, name: 'Prakash Naik', phone: '9900444444', email: 'prakash.elec@gmail.com', password_hash: hash('Demo@123'), role: 'worker', location: 'Vijayanagar, Mysuru', is_active: 1, preferred_language: 'en', created_at: now },
+      { id: 9, name: 'Basavaraj Patil', phone: '9900555555', email: null, password_hash: hash('Demo@123'), role: 'worker', location: 'Koramangala, Bengaluru', is_active: 1, preferred_language: 'kn', created_at: now },
+      { id: 10, name: 'Mahesh Poojary', phone: '9900666666', email: null, password_hash: hash('Demo@123'), role: 'worker', location: 'Hampankatta, Mangaluru', is_active: 1, preferred_language: 'kn', created_at: now },
+      { id: 11, name: 'Kavitha R', phone: '9900777777', email: null, password_hash: hash('Demo@123'), role: 'worker', location: 'JP Nagar, Bengaluru', is_active: 1, preferred_language: 'kn', created_at: now },
+      { id: 12, name: 'Santhosh Kumar', phone: '9900888888', email: null, password_hash: hash('Demo@123'), role: 'worker', location: 'Whitefield, Bengaluru', is_active: 1, preferred_language: 'en', created_at: now },
+      { id: 13, name: 'Ningappa H', phone: '9900999999', email: null, password_hash: hash('Demo@123'), role: 'worker', location: 'Vidyanagar, Hubballi', is_active: 1, preferred_language: 'kn', created_at: now },
+      { id: 14, name: 'Imran Pasha', phone: '9901000000', email: null, password_hash: hash('Demo@123'), role: 'worker', location: 'Hebbal, Mysuru', is_active: 1, preferred_language: 'en', created_at: now }
     ],
     worker_profiles: [
       { user_id: 5, age: 32, skills: ['construction', 'painting'], expected_daily_wage: 800, experience_years: 7, availability_status: 'available', bio: 'Experienced mason, concrete work, and house construction helper.', latitude: 12.9308, longitude: 77.5838, avg_rating: 5.0, total_reviews: 1 },
       { user_id: 6, age: 28, skills: ['painting', 'cleaning'], expected_daily_wage: 750, experience_years: 5, availability_status: 'available', bio: 'Interior and exterior wall painting, putty, and waterproofing.', latitude: 12.9166, longitude: 77.6101, avg_rating: 4.0, total_reviews: 1 },
       { user_id: 7, age: 36, skills: ['cleaning', 'cooking'], expected_daily_wage: 550, experience_years: 6, availability_status: 'available', bio: 'House cleaning, deep cleaning, and home-style South Indian cooking.', latitude: 12.9719, longitude: 77.6412, avg_rating: 5.0, total_reviews: 1 },
-      { user_id: 8, age: 30, skills: ['electrical', 'plumbing'], expected_daily_wage: 850, experience_years: 6, availability_status: 'available', bio: 'Certified electrician & residential plumbing repairs.', latitude: 12.3300, longitude: 76.6200, avg_rating: 0, total_reviews: 0 }
+      { user_id: 8, age: 30, skills: ['electrical', 'plumbing'], expected_daily_wage: 850, experience_years: 6, availability_status: 'available', bio: 'Certified electrician & residential plumbing repairs.', latitude: 12.3300, longitude: 76.6200, avg_rating: 4.5, total_reviews: 1 },
+      { user_id: 9, age: 34, skills: ['driving'], expected_daily_wage: 900, experience_years: 8, availability_status: 'available', bio: 'Valid LMV & commercial goods van driver familiar with Bengaluru routes.', latitude: 12.9352, longitude: 77.6245, avg_rating: 4.8, total_reviews: 1 },
+      { user_id: 10, age: 38, skills: ['gardening', 'cleaning'], expected_daily_wage: 650, experience_years: 9, availability_status: 'available', bio: 'Lawn maintenance, tree trimming, nursery care, and compound cleaning.', latitude: 12.8698, longitude: 74.8430, avg_rating: 4.7, total_reviews: 1 },
+      { user_id: 11, age: 33, skills: ['cooking', 'cleaning'], expected_daily_wage: 600, experience_years: 5, availability_status: 'available', bio: 'Experienced home & PG cook for North and South Indian vegetarian meals.', latitude: 12.9063, longitude: 77.5857, avg_rating: 4.9, total_reviews: 0 },
+      { user_id: 12, age: 27, skills: ['plumbing', 'construction'], expected_daily_wage: 850, experience_years: 4, availability_status: 'available', bio: 'Bathroom pipe fitting, motor installation, and tile/masonry repairs.', latitude: 12.9698, longitude: 77.7500, avg_rating: 4.5, total_reviews: 0 },
+      { user_id: 13, age: 40, skills: ['construction', 'gardening'], expected_daily_wage: 700, experience_years: 11, availability_status: 'available', bio: 'Site helper, stone work, compound wall construction, and farm upkeep.', latitude: 15.3647, longitude: 75.1240, avg_rating: 4.6, total_reviews: 0 },
+      { user_id: 14, age: 29, skills: ['electrical', 'driving'], expected_daily_wage: 900, experience_years: 5, availability_status: 'available', bio: 'House wiring, inverter/UPS setup, and local delivery driving.', latitude: 12.3536, longitude: 76.6122, avg_rating: 4.7, total_reviews: 0 }
     ],
     employer_profiles: [
       { user_id: 2, business_name: 'Gowda Constructions', employer_type: 'contractor', description: 'Residential building & renovation contractor in South Bengaluru.', is_verified: 1, latitude: 12.9250, longitude: 77.5938 },
