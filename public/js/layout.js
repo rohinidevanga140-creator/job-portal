@@ -91,6 +91,7 @@ function renderNavbar(activePage) {
           <ul class="navbar-nav me-auto mb-2 mb-lg-0">
             <li class="nav-item"><a class="nav-link ${activePage === 'home' ? 'active' : ''}" href="/index.html" data-i18n="navHome">${t('navHome')}</a></li>
             <li class="nav-item"><a class="nav-link ${activePage === 'jobs' ? 'active' : ''}" href="/jobs.html" data-i18n="navJobs">${t('navJobs')}</a></li>
+            <li class="nav-item"><a class="nav-link ${activePage === 'workers' ? 'active' : ''}" href="/workers.html" data-i18n="navWorkers">${t('navWorkers')}</a></li>
             <li class="nav-item"><a class="nav-link ${activePage === 'about' ? 'active' : ''}" href="/about.html" data-i18n="navAbout">${t('navAbout')}</a></li>
             <li class="nav-item"><a class="nav-link ${activePage === 'contact' ? 'active' : ''}" href="/contact.html" data-i18n="navContact">${t('navContact')}</a></li>
           </ul>

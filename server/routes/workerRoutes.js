@@ -1,9 +1,48 @@
 const express = require('express');
 const db = require('../config/db');
-const { authenticateToken, authorizeRoles } = require('../middleware/auth');
+const { authenticateToken, optionalAuth, authorizeRoles } = require('../middleware/auth');
 const { normalizeSkills, calculateDistanceKm } = require('../utils/validators');
 
 const router = express.Router();
+
+// Public worker directory (safe fields for anyone; direct phone included for authenticated employers/admins)
+router.get('/public', optionalAuth, async (req, res) => {
+  try {
+    let workers = await db.getAllWorkersWithSkills();
+    const skill = req.query.skill ? String(req.query.skill).trim().toLowerCase() : '';
+    const location = req.query.location ? String(req.query.location).trim().toLowerCase() : '';
+    const maxWage = req.query.maxWage ? Number(req.query.maxWage) : null;
+
+    if (skill && skill !== 'all') {
+      workers = workers.filter((w) => (w.skills || []).includes(skill));
+    }
+    if (location) {
+      workers = workers.filter((w) => (w.location || '').toLowerCase().includes(location));
+    }
+    if (maxWage) {
+      workers = workers.filter((w) => Number(w.expected_daily_wage || 0) <= maxWage);
+    }
+
+    const canSeePhone = req.user && ['employer', 'admin'].includes(req.user.role);
+    const safeWorkers = workers.map((w) => ({
+      id: w.id,
+      name: w.name,
+      location: w.location,
+      skills: w.skills || [],
+      expected_daily_wage: w.expected_daily_wage,
+      experience_years: w.experience_years,
+      availability_status: w.availability_status,
+      bio: w.bio,
+      avg_rating: w.avg_rating,
+      total_reviews: w.total_reviews,
+      phone: canSeePhone ? w.phone : null
+    }));
+
+    return res.json({ workers: safeWorkers, canContactDirectly: Boolean(canSeePhone) });
+  } catch (err) {
+    return res.status(500).json({ error: 'Could not load worker directory.' });
+  }
+});
 
 // Browse active workers (Employer & Admin)
 router.get('/', authenticateToken, authorizeRoles('employer', 'admin'), async (req, res) => {
