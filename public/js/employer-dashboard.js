@@ -3,7 +3,12 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!user) return;
   initLayout('dashboard');
 
+  populateDirectorySkills();
   loadEmployerDashboard();
+  loadWorkersDirectory();
+
+  document.getElementById('dirSkillFilter')?.addEventListener('change', loadWorkersDirectory);
+  document.getElementById('dirLocationFilter')?.addEventListener('input', loadWorkersDirectory);
 
   document.getElementById('employerProfileForm').addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -101,6 +106,9 @@ async function loadEmployerDashboard() {
                   <i class="bi bi-x-lg me-1"></i>Reject
                 </button>
               ` : ''}
+              <button type="button" class="btn btn-outline-dark btn-sm view-worker-profile-btn" data-worker="${app.worker_id}">
+                <i class="bi bi-person-vcard me-1"></i>View Profile
+              </button>
               <a href="${buildWhatsAppUrl(app.worker_phone, waMsg)}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">
                 <i class="bi bi-whatsapp me-1"></i>WhatsApp
               </a>
@@ -136,6 +144,10 @@ async function loadEmployerDashboard() {
 
       document.querySelectorAll('.msg-worker-btn').forEach((btn) => {
         btn.addEventListener('click', () => openMessageModal(btn.dataset.id, btn.dataset.name, btn.dataset.job));
+      });
+
+      document.querySelectorAll('.view-worker-profile-btn').forEach((btn) => {
+        btn.addEventListener('click', () => openWorkerProfileModal(btn.dataset.worker));
       });
 
       document.querySelectorAll('.rate-worker-btn').forEach((btn) => {
@@ -206,5 +218,142 @@ async function loadEmployerDashboard() {
     }
   } catch (err) {
     showToast(err.message, 'error');
+  }
+}
+
+function populateDirectorySkills() {
+  const sel = document.getElementById('dirSkillFilter');
+  if (!sel) return;
+  sel.innerHTML = `<option value="all">${t('searchSkillAll')}</option>` +
+    SKILLS_META.map((s) => `<option value="${s.key}">${escapeHtml(translateSkill(s.key))}</option>`).join('');
+}
+
+async function loadWorkersDirectory() {
+  const container = document.getElementById('empWorkersDirectory');
+  if (!container) return;
+  const skill = document.getElementById('dirSkillFilter')?.value || 'all';
+  const location = document.getElementById('dirLocationFilter')?.value.trim() || '';
+  const params = new URLSearchParams();
+  if (skill !== 'all') params.set('skill', skill);
+  if (location) params.set('location', location);
+
+  try {
+    const { workers } = await apiFetch(`/api/workers?${params.toString()}`);
+    if (!workers.length) {
+      container.innerHTML = '<div class="col-12 text-muted small">No workers match this filter.</div>';
+      return;
+    }
+    container.innerHTML = workers.map((w) => {
+      const waMsg = `Hello ${w.name}, I saw your worker profile on Local Job Portal and would like to discuss work.`;
+      const availBadge = w.availability_status === 'available'
+        ? '<span class="badge bg-success-subtle text-success">Available</span>'
+        : '<span class="badge bg-secondary-subtle text-secondary">Busy</span>';
+      return `
+        <div class="col-md-6">
+          <div class="border rounded-3 p-3 h-100 d-flex flex-column justify-content-between bg-light">
+            <div>
+              <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                <h6 class="fw-bold mb-0">${escapeHtml(w.name)}</h6>
+                ${availBadge}
+              </div>
+              <div class="small mb-1">${renderStars(w.avg_rating, w.total_reviews)}</div>
+              <div class="small text-muted mb-2">
+                <i class="bi bi-geo-alt-fill text-danger me-1"></i>${escapeHtml(w.location)} • <strong class="text-success">₹${w.expected_daily_wage || 600}/day</strong>
+              </div>
+              <div class="d-flex flex-wrap gap-1 mb-3">${renderSkillBadges(w.skills)}</div>
+            </div>
+            <div class="d-flex flex-wrap gap-2 pt-2 border-top">
+              <button type="button" class="btn btn-primary btn-sm dir-view-profile-btn" data-worker="${w.id}">
+                <i class="bi bi-person-vcard me-1"></i>Check Profile
+              </button>
+              <a href="${buildWhatsAppUrl(w.phone, waMsg)}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">
+                <i class="bi bi-whatsapp"></i>
+              </a>
+              <a href="tel:+91${escapeHtml(w.phone)}" class="btn btn-outline-primary btn-sm">
+                <i class="bi bi-telephone-fill"></i>
+              </a>
+            </div>
+          </div>
+        </div>`;
+    }).join('');
+
+    container.querySelectorAll('.dir-view-profile-btn').forEach((btn) => {
+      btn.addEventListener('click', () => openWorkerProfileModal(btn.dataset.worker));
+    });
+  } catch (err) {
+    container.innerHTML = `<div class="col-12 text-danger small">${escapeHtml(err.message)}</div>`;
+  }
+}
+
+async function openWorkerProfileModal(workerId) {
+  const modalEl = document.getElementById('viewWorkerProfileModal');
+  const bodyEl = document.getElementById('viewWorkerProfileBody');
+  if (!modalEl || !bodyEl) return;
+
+  bodyEl.innerHTML = '<div class="text-center text-muted py-4">Loading worker profile...</div>';
+  new bootstrap.Modal(modalEl).show();
+
+  try {
+    const { profile: w, reviews } = await apiFetch(`/api/workers/${workerId}`);
+    const waMsg = `Hello ${w.name}, I checked your profile on Local Job Portal and would like to hire you.`;
+    const availBadge = w.availability_status === 'available'
+      ? '<span class="badge bg-success">Available for Work</span>'
+      : '<span class="badge bg-secondary">Currently Busy</span>';
+
+    bodyEl.innerHTML = `
+      <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+        <div>
+          <h4 class="fw-bold mb-1">${escapeHtml(w.name)}</h4>
+          <div>${renderStars(w.avg_rating, w.total_reviews)}</div>
+        </div>
+        <div>${availBadge}</div>
+      </div>
+
+      <div class="row g-2 mb-3 small">
+        <div class="col-sm-6"><strong>Age:</strong> ${w.age || '-'} yrs</div>
+        <div class="col-sm-6"><strong>Experience:</strong> ${w.experience_years ?? 1} year(s)</div>
+        <div class="col-sm-6"><strong>Location:</strong> ${escapeHtml(w.location)}</div>
+        <div class="col-sm-6"><strong>Expected Daily Wage:</strong> <span class="text-success fw-bold">₹${w.expected_daily_wage || 600}/day</span></div>
+        <div class="col-sm-6"><strong>Phone:</strong> ${escapeHtml(w.phone)}</div>
+      </div>
+
+      <div class="mb-3">
+        <div class="small fw-semibold mb-1">Skills</div>
+        <div class="d-flex flex-wrap gap-1">${renderSkillBadges(w.skills)}</div>
+      </div>
+
+      ${w.bio ? `<div class="p-3 bg-light rounded border mb-3 small"><strong>About Worker:</strong><br>${escapeHtml(w.bio)}</div>` : ''}
+
+      <div class="d-flex flex-wrap gap-2 mb-4">
+        <a href="${buildWhatsAppUrl(w.phone, waMsg)}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">
+          <i class="bi bi-whatsapp me-1"></i>WhatsApp
+        </a>
+        <a href="tel:+91${escapeHtml(w.phone)}" class="btn btn-outline-primary btn-sm">
+          <i class="bi bi-telephone-fill me-1"></i>Call ${escapeHtml(w.phone)}
+        </a>
+        <button type="button" class="btn btn-outline-secondary btn-sm modal-msg-worker-btn">
+          <i class="bi bi-chat-dots me-1"></i>Send Message
+        </button>
+      </div>
+
+      <h6 class="fw-bold border-top pt-3 mb-2">Past Employer Reviews (${reviews.length})</h6>
+      ${reviews.length ? reviews.map((r) => `
+        <div class="border rounded p-2 mb-2 small bg-light">
+          <div class="d-flex justify-content-between">
+            <strong>${escapeHtml(r.business_name || r.employer_name)}</strong>
+            <span>${renderStars(r.rating, 1).replace('• 1', '')}</span>
+          </div>
+          <div class="text-secondary mt-1">${escapeHtml(r.comment || 'No comment')}</div>
+          <div class="text-muted">${escapeHtml(r.job_title || '')} • ${formatDate(r.created_at)}</div>
+        </div>
+      `).join('') : '<div class="text-muted small">No reviews yet.</div>'}
+    `;
+
+    bodyEl.querySelector('.modal-msg-worker-btn')?.addEventListener('click', () => {
+      bootstrap.Modal.getInstance(modalEl)?.hide();
+      openMessageModal(w.id, w.name);
+    });
+  } catch (err) {
+    bodyEl.innerHTML = `<div class="alert alert-danger">${escapeHtml(err.message)}</div>`;
   }
 }

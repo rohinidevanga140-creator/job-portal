@@ -5,6 +5,24 @@ const { normalizeSkills, calculateDistanceKm } = require('../utils/validators');
 
 const router = express.Router();
 
+// Browse active workers (Employer & Admin)
+router.get('/', authenticateToken, authorizeRoles('employer', 'admin'), async (req, res) => {
+  try {
+    let workers = await db.getAllWorkersWithSkills();
+    const skill = req.query.skill ? String(req.query.skill).trim().toLowerCase() : '';
+    const location = req.query.location ? String(req.query.location).trim().toLowerCase() : '';
+    if (skill && skill !== 'all') {
+      workers = workers.filter((w) => (w.skills || []).includes(skill));
+    }
+    if (location) {
+      workers = workers.filter((w) => (w.location || '').toLowerCase().includes(location));
+    }
+    return res.json({ workers });
+  } catch (err) {
+    return res.status(500).json({ error: 'Could not load workers.' });
+  }
+});
+
 // Get own worker profile
 router.get('/profile', authenticateToken, authorizeRoles('worker'), async (req, res) => {
   try {
