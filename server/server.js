@@ -74,7 +74,7 @@ async function startServer() {
     console.warn('If using MySQL, run "npm run db:init" or set DB_MODE=local in .env for instant local JSON storage.');
   }
 
-  app.listen(PORT, () => {
+  app.listen(PORT, '0.0.0.0', () => {
     console.log(`Local Job & Skill Matching Portal running at http://localhost:${PORT}`);
   });
 }
